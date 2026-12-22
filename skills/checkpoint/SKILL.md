@@ -21,7 +21,7 @@ Salvala solo se valgono almeno 2 condizioni:
 - serve anche in altri progetti.
 
 La cartella `toolbox/` si trova nella directory di configurazione di Claude (di norma `~/.claude`).
-Prima cerca un doppione in `toolbox/INDEX.md`. Se esiste, aggiorna quella scheda.
+Prima cerca un doppione in `toolbox/INDEX.md` o con `python3 "$HOME/.claude/toolbox/search.py" "parole del sintomo"`. Se esiste, aggiorna quella scheda.
 Altrimenti crea `toolbox/recipes/<nome-descrittivo>.md` seguendo `templates/RICETTA.md`.
 
 - `stato: verificata` solo se in questa sessione hai **eseguito** la verifica e l'hai vista passare. In ogni altro caso `candidata`.
@@ -30,7 +30,8 @@ Altrimenti crea `toolbox/recipes/<nome-descrittivo>.md` seguendo `templates/RICE
 
 ## 3. Indice
 
-Dopo aver toccato una ricetta esegui `python3 ~/.claude/toolbox/build_index.py` (su Windows: `python`).
+Dopo aver toccato una ricetta esegui `python3 "$HOME/.claude/toolbox/build_index.py"`.
+Su Windows usa `python` al posto di `python3`; in cmd.exe usa `%USERPROFILE%` al posto di `$HOME`.
 Non modificare `INDEX.md` a mano.
 
 ## Alla fine

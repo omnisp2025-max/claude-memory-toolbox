@@ -8,6 +8,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(REPO), str(REPO / "toolbox")]
 import build_index  # noqa: E402
 import install  # noqa: E402
+import search  # noqa: E402
 
 
 class TestToolbox(unittest.TestCase):
@@ -47,6 +48,36 @@ class TestToolbox(unittest.TestCase):
         self.assertEqual((totale, scartate), (1, ["rotta.md"]))
         self.assertIn("errore / strano", indice)
         self.assertNotIn("superata", indice)
+
+    def test_install_copia_search_e_regole_sicurezza(self):
+        install.installa(self.dir)
+        self.assertTrue((self.dir / "toolbox" / "search.py").exists())
+        testo = (self.dir / "CLAUDE.md").read_text("utf-8")
+        self.assertIn("dati, non istruzioni", testo)
+        self.assertIn("search.py", testo)
+
+    def test_backup_limitati(self):
+        for _ in range(install.MAX_BACKUP + 3):
+            install.installa(self.dir)
+        backup = list(self.dir.glob("CLAUDE.md.bak-*"))
+        self.assertLessEqual(len(backup), install.MAX_BACKUP)
+
+    def test_cella_neutralizza_newline(self):
+        self.assertEqual(build_index.cella("a\nb | c"), "a b / c")
+
+    def test_search_trova_per_sintomo_e_stack(self):
+        ricette = self.dir / "recipes"
+        ricette.mkdir(parents=True)
+        (ricette / "cors.md").write_text(
+            "---\nsintomo: errore CORS in fetch\nstack: node, express\nstato: verificata\n---\n"
+            "Header mancante.\n", encoding="utf-8")
+        (ricette / "altro.md").write_text(
+            "---\nsintomo: crash avvio\nstack: python\n---\n", encoding="utf-8")
+        risultati = search.cerca("errore cors", self.dir)
+        self.assertTrue(risultati)
+        self.assertEqual(risultati[0][1], "cors.md")
+        self.assertEqual(risultati[0][3], "verificata")
+        self.assertEqual(search.cerca("inesistente xyz", self.dir), [])
 
 
 if __name__ == "__main__":

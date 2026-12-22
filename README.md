@@ -8,7 +8,7 @@
 
 Una memoria piccola e verificabile per Claude Code: le soluzioni che hanno funzionato restano disponibili in tutti i tuoi progetti.
 
-> Versione sperimentale 0.1. Il risparmio di token non è ancora stato misurato.
+> Versione sperimentale 0.2. Il risparmio di token non è ancora stato misurato.
 
 ### A cosa serve
 
@@ -22,13 +22,14 @@ Ogni nuova sessione rischia di rifare analisi già fatte: stesso bug, stessi ten
 | `/checkpoint` | Aggiorna `STATE.md` e `DECISIONS.md` del progetto e, se merita, salva una ricetta globale |
 | `/compact-toolbox` | Unisce doppioni e archivia l'obsoleto, solo su tua richiesta |
 | `build_index.py` | Genera l'indice (una riga per ricetta) senza spendere token |
+| `search.py` | Cerca ricette per parole chiave senza caricarle in contesto |
 
 ### Installazione
 
 Servono Claude Code, Git e Python 3.8 o successivo.
 
 ```bash
-git clone https://github.com/TUO-UTENTE/claude-memory-toolbox.git
+git clone https://github.com/omnisp2025-max/claude-memory-toolbox.git
 cd claude-memory-toolbox
 python3 install.py
 ```
@@ -70,7 +71,7 @@ Leggi [CONTRIBUTING.md](CONTRIBUTING.md). Il contributo più utile: gli stessi 5
 
 A small, verifiable memory for Claude Code: solutions that worked stay available across all your projects.
 
-> Experimental version 0.1. Token savings have not been measured yet.
+> Experimental version 0.2. Token savings have not been measured yet.
 > Skills and injected rules are currently written in Italian. English translations are welcome.
 
 ### Why
@@ -85,13 +86,14 @@ Every new session risks repeating work already done: same bug, same attempts, sa
 | `/checkpoint` | Updates the project's `STATE.md` and `DECISIONS.md` and, if worthwhile, saves a global recipe |
 | `/compact-toolbox` | Merges duplicates and archives outdated recipes, only when you ask |
 | `build_index.py` | Builds the index (one line per recipe) without spending tokens |
+| `search.py` | Searches recipes by keywords without loading them into context |
 
 ### Install
 
 Requires Claude Code, Git and Python 3.8 or later.
 
 ```bash
-git clone https://github.com/TUO-UTENTE/claude-memory-toolbox.git
+git clone https://github.com/omnisp2025-max/claude-memory-toolbox.git
 cd claude-memory-toolbox
 python3 install.py
 ```

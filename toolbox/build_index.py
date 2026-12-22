@@ -22,7 +22,7 @@ def intestazione(testo):
 
 
 def cella(valore):
-    return valore.replace("|", "/")[:100]
+    return " ".join(valore.split()).replace("|", "/")[:100]
 
 
 def genera(root=ROOT):
@@ -43,6 +43,8 @@ def genera(root=ROOT):
         "| Sintomo | Stack | Stato | File |",
         "| :-- | :-- | :-- | :-- |",
         *righe,
+        "",
+        f"Totale: {len(righe)} schede. Nessuna riga pertinente? Cerca con `search.py \"sintomo\"` in questa cartella.",
     ]
     (root / "INDEX.md").write_text("\n".join(testo) + "\n", encoding="utf-8")
     return len(righe), scartate
